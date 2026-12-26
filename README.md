@@ -22,7 +22,7 @@ Projenin temel amacı, sosyoekonomik koşullar ile suç göstergeleri arasındak
 ```bash
 git clone https://github.com/Ahmetwkkkk/SucVeEkonomikDurum.git
 cd SucVeEkonomikDurum
-pip install -r requirements.txt
+pip install -r kutuphane.txt
 ```
 
 ### 2. Analiz Özetini ve Grafikleri Çalıştırma
