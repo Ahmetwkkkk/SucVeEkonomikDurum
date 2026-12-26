@@ -1,5 +1,5 @@
 """
-Suç ve Sosyoekonomik Analiz Sistemi — PyTest Test Senaryoları (TC-01 .. TC-08)
+Suç ve Sosyoekonomik Analiz Sistemi — PyTest Test Senaryoları
 ------------------------------------------------------------------------------
 Makalede ve Google Colab defterinde kullanılan 4 temel grafiği ve çekirdek
 veri/hesaplama adımlarını doğrular.
@@ -29,7 +29,6 @@ from analiz_motoru import (
 
 
 def test_tc01_il_verileri_eksiksiz_yuklenir():
-    """TC-01 (Entegrasyon): 81 il kayıpsız yüklenmeli ve kritik sütunlarda eksik değer olmamalı."""
     df_il = il_verilerini_yukle()
     assert len(df_il) == 81
     assert df_il["plaka"].nunique() == 81
@@ -37,7 +36,6 @@ def test_tc01_il_verileri_eksiksiz_yuklenir():
 
 
 def test_tc02_ilce_verileri_eksiksiz_birlesir():
-    """TC-02 (Entegrasyon): İstanbul'un 39 ilçesi birebir birleşmeli ve iki dosyadaki nüfus tutmalı."""
     df_ilce = ilce_verilerini_yukle()
     assert len(df_ilce) == 39
     assert df_ilce["ilce"].nunique() == 39
@@ -46,7 +44,6 @@ def test_tc02_ilce_verileri_eksiksiz_birlesir():
 
 
 def test_tc03_nufus_agirlikli_oran_dogru_hesaplanir():
-    """TC-03 (Birim): Nüfus ağırlıklı 100.000 kişi başına oran hesabı matematiksel olarak doğru olmalı."""
     olay = pd.Series([1000, 3000])
     nufus = pd.Series([100000, 300000])
     assert nufus_agirlikli_oran_hesapla(olay, nufus) == 1000.0
@@ -57,7 +54,6 @@ def test_tc03_nufus_agirlikli_oran_dogru_hesaplanir():
 
 
 def test_tc04_gelismislik_puani_sinir_degerleri():
-    """TC-04 (Sınır Değer): 0–100 Gelişmişlik Puanı tüm illerde [0, 100] aralığında kalmalı."""
     df_il = il_verilerini_yukle()
     assert df_il["gelismislik_puani"].min() >= 0.0
     assert df_il["gelismislik_puani"].max() <= 100.0
@@ -66,7 +62,6 @@ def test_tc04_gelismislik_puani_sinir_degerleri():
 
 
 def test_tc05_istanbul_ilce_tipi_siniflandirma():
-    """TC-05 (Kara Kutu): 39 İstanbul ilçesi 4 merkez, 24 şehir içi yerleşim ve 11 kenar ilçeye ayrılmalı."""
     df_ilce = ilce_verilerini_yukle()
     dagilim = df_ilce["tip"].value_counts().to_dict()
     assert dagilim["Ticaret & Turizm Merkezi"] == 4
@@ -78,7 +73,6 @@ def test_tc05_istanbul_ilce_tipi_siniflandirma():
 
 
 def test_tc06_gecersiz_girdide_hata_verir():
-    """TC-06 (Beyaz Kutu): Geçersiz (negatif/sıfır/boş) girdilerde sistem ValueError vermeli."""
     with pytest.raises(ValueError):
         ilce_tipi_siniflandir("Testİlçe", -150.0)
 
@@ -90,7 +84,6 @@ def test_tc06_gecersiz_girdide_hata_verir():
 
 
 def test_tc07_sehir_ici_karsilastirma_ozeti():
-    """TC-07 (Sistem): Özet metrikler Türkiye ve İstanbul şehir içi yerleşim farkını doğru üretmeli."""
     ozet = ozet_istatistikler()
     assert ozet["il_sayisi"] == 81
     assert ozet["ilce_sayisi"] == 39
@@ -100,7 +93,6 @@ def test_tc07_sehir_ici_karsilastirma_ozeti():
 
 
 def test_tc08_makale_grafikleri_ve_colab_defteri_uyumlu():
-    """TC-08 (Sistem / Çıktı): Makaledeki 4 ana grafik PNG'si ve 4 grafikli Colab defteri eksiksiz olmalı."""
     grafik_klasoru = ROOT / "sunum_grafikleri"
     makale_grafikleri = [
         "01_turkiye_gelismislik_gruplari.png",
